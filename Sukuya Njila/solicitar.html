@@ -10,6 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&amp;family=Montserrat:wght@600;700;800&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./site.css">
+  <link rel="stylesheet" href="./site-additions.css">
 </head>
 <body>
   <div data-site-header></div>
@@ -21,135 +22,15 @@
         <p>Escolha a modalidade, preencha o formulário e receba um número de referência para o seu pedido.</p>
       </div>
     </section>
-    <section class="section section--muted request-section">
-      <div class="container request-layout">
-        <form class="request-form" id="service-request-form" novalidate>
-          <fieldset class="request-types">
-            <legend class="request-visually-hidden">Tipo de serviço</legend>
-            <label class="request-choice">
-              <input type="radio" name="type" value="transporte" checked>
-              <span class="request-choice-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h11v11H3zM14 10h4l3 3v4h-7z"/><circle cx="7.5" cy="18" r="2"/><circle cx="17.5" cy="18" r="2"/></svg>
-              </span>
-              <span class="request-choice-copy"><strong>Solicitar transporte</strong><small>A empresa transporta a sua mercadoria com motorista próprio.</small></span>
-            </label>
-            <label class="request-choice">
-              <input type="radio" name="type" value="aluguer">
-              <span class="request-choice-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="15" r="4"/><path d="M14.5 12.5 21 6l-3-3-6.5 6.5M18 6l-3-3M5 21h14"/></svg>
-              </span>
-              <span class="request-choice-copy"><strong>Solicitar aluguer de viatura</strong><small>Alugue uma viatura para realizar as suas próprias entregas.</small></span>
-            </label>
-          </fieldset>
-
-          <p class="request-disclaimer request-disclaimer--top" role="note">Os pedidos submetidos ficam disponíveis no painel de gestão para análise da equipa. A disponibilidade e os custos só são confirmados após validação.</p>
-
-          <div class="request-data-card">
-            <fieldset class="request-client-fields">
-              <legend>Dados do cliente</legend>
-              <div class="request-field-grid">
-                <div class="form-field request-field-wide">
-                  <label for="request-name">Nome <span aria-hidden="true">*</span></label>
-                  <input id="request-name" name="name" type="text" autocomplete="name" maxlength="120" required>
-                </div>
-                <div class="form-field">
-                  <label for="request-phone">Telefone / WhatsApp <span aria-hidden="true">*</span></label>
-                  <input id="request-phone" name="phone" type="tel" autocomplete="tel" maxlength="32" placeholder="+244" required>
-                </div>
-                <div class="form-field">
-                  <label for="request-email">E-mail (opcional)</label>
-                  <input id="request-email" name="email" type="email" autocomplete="email" maxlength="160">
-                </div>
-              </div>
-            </fieldset>
-
-            <div class="request-field-grid request-date-grid">
-              <div class="form-field request-field-wide">
-                <label for="request-date">Data pretendida <span aria-hidden="true">*</span></label>
-                <input id="request-date" name="serviceDate" type="date" required>
-              </div>
-            </div>
-
-            <fieldset class="request-mode-fields" id="transport-fields">
-              <legend>Dados do transporte</legend>
-              <div class="request-field-grid">
-                <div class="form-field">
-                  <label for="request-origin">Origem <span aria-hidden="true">*</span></label>
-                  <input id="request-origin" name="origin" type="text" maxlength="160" required>
-                </div>
-                <div class="form-field">
-                  <label for="request-destination">Destino <span aria-hidden="true">*</span></label>
-                  <input id="request-destination" name="destination" type="text" maxlength="160" required>
-                </div>
-                <div class="form-field">
-                  <label for="request-cargo">Tipo de carga <span aria-hidden="true">*</span></label>
-                  <input id="request-cargo" name="cargo" type="text" maxlength="300" required>
-                </div>
-                <div class="form-field">
-                  <label for="transport-vehicle">Viatura (opcional)</label>
-                  <select id="transport-vehicle" name="vehicle">
-                    <option value="">Não especificada</option>
-                    <option value="motorizada">Motorizada</option>
-                    <option value="carrinha-ligeira">Carrinha ligeira</option>
-                    <option value="furgao">Furgão</option>
-                    <option value="camiao">Camião</option>
-                  </select>
-                </div>
-              </div>
-            </fieldset>
-
-            <fieldset class="request-mode-fields" id="rental-fields" disabled hidden>
-              <legend>Dados do aluguer</legend>
-              <div class="request-field-grid">
-                <div class="form-field">
-                  <label for="rental-vehicle">Categoria de viatura <span aria-hidden="true">*</span></label>
-                  <select id="rental-vehicle" name="vehicle" required>
-                    <option value="">Seleccione uma categoria</option>
-                    <option value="motorizada">Motorizada</option>
-                    <option value="carrinha-ligeira">Carrinha ligeira</option>
-                    <option value="furgao">Furgão</option>
-                    <option value="camiao">Camião</option>
-                  </select>
-                </div>
-                <div class="form-field">
-                  <label for="rental-duration">Duração pretendida <span aria-hidden="true">*</span></label>
-                  <select id="rental-duration" name="rentalDuration" required>
-                    <option value="">Seleccione a duração</option>
-                    <option value="hora">Por hora</option>
-                    <option value="turno">Por turno</option>
-                    <option value="diaria">Diária</option>
-                    <option value="rota">Rota acordada</option>
-                  </select>
-                </div>
-                <div class="form-field">
-                  <label for="rental-origin">Local de levantamento (opcional)</label>
-                  <input id="rental-origin" name="origin" type="text" maxlength="160">
-                </div>
-                <div class="form-field">
-                  <label for="rental-destination">Rota ou destino (opcional)</label>
-                  <input id="rental-destination" name="destination" type="text" maxlength="160">
-                </div>
-              </div>
-            </fieldset>
-
-            <div class="form-field request-notes-field">
-              <label for="request-notes">Observações (opcional)</label>
-              <textarea id="request-notes" name="notes" rows="4" maxlength="1000"></textarea>
-            </div>
-            <label class="request-honeypot" aria-hidden="true">Não preencher
-              <input name="website" type="text" tabindex="-1" autocomplete="off">
-            </label>
-            <p class="request-status" id="request-status" role="status" aria-live="polite"></p>
-            <p class="request-disclaimer request-disclaimer--final">A submissão não confirma a disponibilidade nem a contratação do serviço.</p>
-            <button class="button button-primary request-submit" type="submit">Submeter pedido</button>
-          </div>
-        </form>
+    <section class="section section--muted">
+      <div class="container" style="text-align:center">
+        <p class="request-status is-error" id="request-page-status" role="alert" hidden></p>
+        <a class="button button-primary" href="./solicitar.html" data-open-service-request>Abrir o formulário</a>
       </div>
     </section>
   </main>
   <div data-site-footer></div>
   <script src="./site-chrome.js"></script>
   <script src="./site.js"></script>
-  <script src="./requests.js"></script>
 </body>
 </html>

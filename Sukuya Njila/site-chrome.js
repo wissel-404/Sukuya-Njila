@@ -5,7 +5,6 @@
   var isHome = currentPage === "Main.dc.html";
   var sections = [
     ["#inicio", "Início"],
-    ["#video", "Vídeo institucional"],
     ["#como-funciona", "Como funciona"],
     ["#quem-somos", "Quem somos"],
     ["#frota", "Frota"],
@@ -16,7 +15,7 @@
     var href = isHome ? entry[0] : "./Main.dc.html" + entry[0];
     var active = isHome && window.location.hash === entry[0];
     return '<a href="' + href + '"' + (active ? ' aria-current="location"' : "") + ">" + entry[1] + "</a>";
-  }).join("") + '<a href="./painel.html"' + (currentPage === "painel.html" ? ' aria-current="page"' : "") + ">Painel</a>";
+  }).join("");
 
   var header = '<header class="site-header"><div class="container header-inner">' +
     '<a class="brand" href="./Main.dc.html#inicio" aria-label="Sukuya Njila Express — início"><img src="./assets/sukuya-njila-logo.png" alt="Sukuya Njila Express — Transportes e Aluguer de Viaturas"></a>' +
