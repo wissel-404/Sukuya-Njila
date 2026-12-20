@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Modelo EPRS | Sukuya Njila Express</title>
+  <meta name="description" content="Conheça o modelo de Entrada, Processamento, Saída e Retroalimentação aplicado à gestão da Sukuya Njila Express.">
+  <link rel="icon" type="image/jpeg" href="./assets/LogoSN.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&amp;family=Montserrat:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./site.css">
+</head>
+<body class="system-document">
+  <div data-site-header></div>
+  <main>
+    <section class="interior-hero">
+      <div class="container interior-hero-content">
+        <p class="section-eyebrow">Sistema de Informação e Gestão</p>
+        <h1>Como a informação circula na empresa</h1>
+        <p>O modelo EPRS explica como os dados são recolhidos, processados, organizados e utilizados na gestão da Sukuya Njila Express.</p>
+      </div>
+    </section>
+    <section class="section system-section system-page">
+      <div class="container">
+        <div class="system-heading">
+          <p class="section-eyebrow">Modelo EPRS</p>
+          <h2 class="section-heading">Entrada, Processamento, Saída e Retroalimentação</h2>
+          <span class="system-gold-rule" aria-hidden="true"></span>
+          <p class="section-copy">Seleccione uma fase para ver o que acontece em cada momento.</p>
+        </div>
+        <div class="phase-tabs" role="tablist" aria-label="Fases do modelo EPRS">
+          <button class="phase-tab" type="button" role="tab" id="tab-entrada" aria-selected="true" aria-controls="system-detail" data-phase="entrada">
+            <span class="phase-letter">E</span><span class="phase-name">Entrada</span>
+          </button>
+          <button class="phase-tab" type="button" role="tab" id="tab-processamento" aria-selected="false" aria-controls="system-detail" data-phase="processamento">
+            <span class="phase-letter">P</span><span class="phase-name">Processamento</span>
+          </button>
+          <button class="phase-tab" type="button" role="tab" id="tab-saida" aria-selected="false" aria-controls="system-detail" data-phase="saida">
+            <span class="phase-letter">S</span><span class="phase-name">Saída</span>
+          </button>
+          <button class="phase-tab" type="button" role="tab" id="tab-retroalimentacao" aria-selected="false" aria-controls="system-detail" data-phase="retroalimentacao">
+            <span class="phase-letter">R</span><span class="phase-name">Retroalimentação</span>
+          </button>
+        </div>
+        <div class="system-detail" id="system-detail" role="tabpanel" aria-labelledby="tab-entrada" aria-live="polite">
+          <div class="system-detail-header">
+            <span class="phase-letter" id="system-phase-letter">E</span>
+            <div>
+              <h3 id="system-phase-title">Entrada</h3>
+              <p id="system-phase-description">Os dados chegam através dos formulários de transporte e aluguer.</p>
+              <p class="system-location"><strong>Onde acontece na plataforma</strong><span id="system-phase-location">Formulário de solicitação de serviços</span></p>
+            </div>
+          </div>
+          <ul id="system-phase-items">
+            <li><span class="phase-check">1</span>Dados dos clientes</li>
+            <li><span class="phase-check">2</span>Pedidos de transporte</li>
+            <li><span class="phase-check">3</span>Pedidos de aluguer</li>
+            <li><span class="phase-check">4</span>Origem e destino</li>
+            <li><span class="phase-check">5</span>Carga, viatura e duração</li>
+            <li><span class="phase-check">6</span>Data pretendida</li>
+            <li><span class="phase-check">7</span>Observações adicionais do serviço</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    <section class="section section--muted system-example">
+      <div class="container">
+        <div class="system-example-heading">
+          <p class="section-eyebrow">Exemplo prático</p>
+          <h2 class="section-heading">O percurso de um pedido</h2>
+          <span class="system-gold-rule" aria-hidden="true"></span>
+        </div>
+        <ol class="system-example-list">
+          <li class="system-step">
+            <span class="system-step-number">01</span>
+            <p class="system-step-phase">Entrada</p>
+            <div class="system-step-copy"><h3>Pedido registado</h3><p>O cliente envia o formulário; o pedido fica registado e recebe uma referência.</p></div>
+          </li>
+          <li class="system-step">
+            <span class="system-step-number">02</span>
+            <p class="system-step-phase">Processamento</p>
+            <div class="system-step-copy"><h3>Validação pela equipa</h3><p>A equipa analisa os dados e valida a disponibilidade antes de responder.</p></div>
+          </li>
+          <li class="system-step">
+            <span class="system-step-number">03</span>
+            <p class="system-step-phase">Saída</p>
+            <div class="system-step-copy"><h3>Custos organizados</h3><p>O valor e as observações são registados pela equipa na área Custos do painel.</p></div>
+          </li>
+          <li class="system-step">
+            <span class="system-step-number">04</span>
+            <p class="system-step-phase">Saída</p>
+            <div class="system-step-copy"><h3>Decisão do serviço</h3><p>A contratação não é automática: a equipa valida custos e disponibilidade antes de acordar o serviço.</p></div>
+          </li>
+          <li class="system-step">
+            <span class="system-step-number">05</span>
+            <p class="system-step-phase">Retroalimentação</p>
+            <div class="system-step-copy"><h3>Acompanhamento e melhoria</h3><p>A equipa consulta os registos manualmente; o protótipo não gera relatórios.</p></div>
+          </li>
+        </ol>
+      </div>
+    </section>
+  </main>
+  <div data-site-footer></div>
+  <script src="./site-chrome.js"></script>
+  <script src="./site.js"></script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Painel de gestão | Sukuya Njila Express</title>
+  <meta name="description" content="Área administrativa protegida para gerir pedidos de serviço e custos.">
+  <link rel="icon" type="image/jpeg" href="./assets/LogoSN.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&amp;family=Montserrat:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./site.css">
+</head>
+<body>
+  <div data-site-header></div>
+  <main>
+    <section class="interior-hero">
+      <div class="container interior-hero-content">
+        <p class="section-eyebrow">Sistema de Informação e Gestão</p>
+        <h1>Painel de gestão</h1>
+        <p>Consulte os pedidos registados, acompanhe o estado e actualize os custos após validação.</p>
+      </div>
+    </section>
+    <section class="section section--muted">
+      <div class="container">
+        <section class="admin-login" id="admin-login">
+          <p class="section-eyebrow">Acesso restrito</p>
+          <h2>Entrar no painel</h2>
+          <p>Introduza a palavra-passe administrativa configurada nas variáveis de ambiente da Netlify.</p>
+          <form id="admin-login-form">
+            <div class="form-field">
+              <label for="admin-password">Palavra-passe</label>
+              <input id="admin-password" name="password" type="password" autocomplete="current-password" required>
+            </div>
+            <button class="button button-primary" type="submit">Entrar</button>
+          </form>
+          <p class="admin-status" id="admin-login-status" role="status" aria-live="polite"></p>
+        </section>
+
+        <section class="admin-panel" id="admin-panel" hidden>
+          <div class="admin-panel-heading">
+            <div><p class="section-eyebrow">Gestão de pedidos</p><h2>Pedidos registados</h2></div>
+            <div class="admin-panel-actions">
+              <button class="button button-outline button-outline--dark" type="button" id="refresh-requests">Actualizar</button>
+              <button class="button button-outline button-outline--dark" type="button" id="admin-logout">Terminar sessão</button>
+            </div>
+          </div>
+          <p class="admin-status" id="admin-panel-status" role="status" aria-live="polite"></p>
+          <div class="admin-requests" id="admin-requests" aria-live="polite"></div>
+        </section>
+      </div>
+    </section>
+  </main>
+  <div data-site-footer></div>
+  <script src="./site-chrome.js"></script>
+  <script src="./site.js"></script>
+  <script src="./panel.js"></script>
+</body>
+</html>

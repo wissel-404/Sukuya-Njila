@@ -1,36 +1,29 @@
-# Maquete do Site – Sukuya Njila Express — entire project
+# Sukuya Njila Express
 
-This project’s pages, files, and uploads as this browser tab had them at export.
-Anything left out is listed below.
+Website construído com HTML, CSS e JavaScript, publicado como site estático na Netlify. A pasta `netlify/functions` contém a função que recebe pedidos e disponibiliza a gestão autenticada.
 
-## Contents
+## Desenvolvimento
 
-- `Main.dc.html`
-- `canvas.json` — the canvas: its pages, where each artboard sits, its notes and shapes
-- `assets/` — files uploaded to the design (images, fonts, media)
-- `_runtime/` — what runs the pages in a browser; not part of the design
+```sh
+npm install
+npm test
+npx netlify-cli dev
+```
 
-## Uploaded files
+O Netlify Dev serve as páginas estáticas e as funções no mesmo endereço local. A variável `ADMIN_PASSWORD` é necessária para aceder à gestão; defina-a no ambiente local ou nas variáveis do site Netlify, com pelo menos 16 caracteres. Não a inclua no código nem a publique.
 
-Images, fonts and media uploaded to the design are written once each under
-`assets/` — 5 in this export — and the exported files refer to them there. A
-reference a script puts together while the page runs (for example
-`"/_blob/" + id`) is not rewritten and does not load from this folder.
+## Publicação na Netlify
 
-A page in a subfolder may not show an upload that reaches it through a script, a data
-file or an imported component, because those files link to `assets/` from a different folder.
+Ligue o repositório ao Netlify e configure a pasta `Sukuya Njila` como base. Deixe o comando de build vazio e use `.` como pasta de publicação. O `netlify.toml` define a pasta de funções.
 
-## Viewing
+Os pedidos são guardados no Netlify Blobs. A configuração de produção exige uma variável `ADMIN_PASSWORD` com pelo menos 16 caracteres nas definições do site Netlify. Sem essa configuração, as operações administrativas são recusadas. O painel mantém o token apenas na sessão da página.
 
-To view a page, start a local web server in this folder (for example `python3 -I -m http.server`), then open an artboard’s `.dc.html` file through it. Opening the file directly may not work, because some browsers block its scripts.
+## Páginas
 
-## Publicar no Netlify
-
-O ficheiro `netlify.toml` configura a pasta do projecto como conteúdo estático e encaminha a raiz do domínio para `Main.dc.html`. Ligue um repositório GitHub ao Netlify e publique a pasta do projecto sem comando de build. O `netlify.toml` já define as opções necessárias.
-
-Após a publicação, associe o domínio personalizado nas definições do site Netlify e configure os registos DNS indicados no painel. O QR code da página usa o endereço público actualmente aberto no navegador.
-
-## Left out of this export
-
-The export never includes hidden files (files whose names start with a dot) or
-files the editor keeps for its own use.
+- `Main.dc.html` — página inicial
+- `sobre.html` — empresa
+- `sistema.html` — modelo EPRS
+- `frota.html` — viaturas
+- `recrutamento.html` — recrutamento
+- `solicitar.html` — pedidos de transporte ou aluguer
+- `painel.html` — gestão de pedidos e custos

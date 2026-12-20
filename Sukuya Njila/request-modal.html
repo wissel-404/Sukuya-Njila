@@ -1,0 +1,188 @@
+<dialog class="request-modal" id="service-request-modal" aria-labelledby="request-modal-title">
+  <div class="request-modal-panel">
+    <div class="request-modal-header">
+      <div>
+        <p class="section-eyebrow">Solicitação de serviço</p>
+        <h2 id="request-modal-title">Qual serviço pretende solicitar?</h2>
+        <p class="request-modal-subtitle">A equipa só confirma disponibilidade e custos depois de validar o pedido.</p>
+      </div>
+      <button class="service-modal-close" type="button" aria-label="Fechar" data-close-request>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m18 6-12 12M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <form class="request-form request-modal-form" id="service-request-form" novalidate>
+      <section class="request-modal-step" data-request-stage="choice" aria-labelledby="request-choice-title">
+        <p class="request-step-label">Passo 1 de 3 · Modalidade</p>
+        <h3 id="request-choice-title">Escolha uma modalidade</h3>
+        <fieldset class="request-types">
+          <legend class="request-visually-hidden">Tipo de serviço</legend>
+          <label class="request-choice">
+            <input type="radio" name="type" value="transporte" required>
+            <span class="request-choice-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h11v11H3zM14 10h4l3 3v4h-7z"/><circle cx="7.5" cy="18" r="2"/><circle cx="17.5" cy="18" r="2"/></svg>
+            </span>
+            <span class="request-choice-copy"><strong>Solicitar Transporte de Mercadorias</strong><small>A empresa transporta a sua mercadoria com motorista próprio.</small></span>
+          </label>
+          <label class="request-choice">
+            <input type="radio" name="type" value="aluguer">
+            <span class="request-choice-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="15" r="4"/><path d="M14.5 12.5 21 6l-3-3-6.5 6.5M18 6l-3-3M5 21h14"/></svg>
+            </span>
+            <span class="request-choice-copy"><strong>Aluguer de Viaturas</strong><small>Alugue uma viatura para realizar as suas próprias entregas.</small></span>
+          </label>
+        </fieldset>
+        <button class="button button-primary request-stage-button" type="button" data-request-next disabled>Continuar</button>
+      </section>
+
+      <section class="request-modal-step" id="request-fields-step" data-request-stage="fields" aria-labelledby="request-fields-title" hidden>
+        <div class="request-step-heading">
+          <div>
+            <p class="request-step-label">Passo 2 de 3 · Dados do pedido</p>
+            <h3 id="request-fields-title">Dados do serviço</h3>
+          </div>
+          <button class="request-text-button" type="button" data-request-change>Alterar modalidade</button>
+        </div>
+        <p class="request-disclaimer request-disclaimer--top" role="note">O pedido fica disponível no painel de gestão para análise. A disponibilidade e os custos são confirmados pela equipa após validação.</p>
+
+        <div class="request-data-card">
+          <fieldset class="request-client-fields">
+            <legend>Dados do cliente</legend>
+            <div class="request-field-grid">
+              <div class="form-field request-field-wide">
+                <label for="request-name">Nome <span aria-hidden="true">*</span></label>
+                <input id="request-name" name="name" type="text" autocomplete="name" maxlength="120" required>
+              </div>
+              <div class="form-field">
+                <label for="request-phone">Telefone / WhatsApp <span aria-hidden="true">*</span></label>
+                <input id="request-phone" name="phone" type="tel" autocomplete="tel" maxlength="32" placeholder="+244" required>
+              </div>
+              <div class="form-field">
+                <label for="request-email">E-mail (opcional)</label>
+                <input id="request-email" name="email" type="email" autocomplete="email" maxlength="160">
+              </div>
+              <div class="form-field request-field-wide">
+                <label for="request-date">Data pretendida <span aria-hidden="true">*</span></label>
+                <input id="request-date" name="serviceDate" type="date" required>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="request-mode-fields" id="transport-fields" hidden disabled>
+            <legend>Transporte de mercadorias</legend>
+            <div class="request-field-grid">
+              <div class="form-field">
+                <label for="request-origin">Origem <span aria-hidden="true">*</span></label>
+                <select id="request-origin" name="origin" data-locality-select="origin" aria-describedby="transport-locality-note" required>
+                  <option value="">Seleccione a origem</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="request-destination">Destino <span aria-hidden="true">*</span></label>
+                <select id="request-destination" name="destination" data-locality-select="destination" aria-describedby="transport-locality-note" required>
+                  <option value="">Seleccione o destino</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="request-cargo">Tipo de carga <span aria-hidden="true">*</span></label>
+                <input id="request-cargo" name="cargo" type="text" maxlength="300" required>
+              </div>
+              <div class="form-field">
+                <label for="transport-vehicle">Viatura (opcional)</label>
+                <select id="transport-vehicle" name="vehicle">
+                  <option value="">Não especificada</option>
+                  <option value="motorizada">Motorizada</option>
+                  <option value="carrinha-ligeira">Carrinha ligeira</option>
+                  <option value="furgao">Furgão</option>
+                  <option value="camiao">Camião</option>
+                </select>
+              </div>
+            </div>
+            <p class="request-locality-note" id="transport-locality-note">A lista de localidades aguarda confirmação da empresa. Não foram adicionadas opções sem validação.</p>
+          </fieldset>
+
+          <fieldset class="request-mode-fields" id="rental-fields" hidden disabled>
+            <legend>Aluguer de viaturas</legend>
+            <div class="request-field-grid">
+              <div class="form-field">
+                <label for="rental-vehicle">Categoria de viatura <span aria-hidden="true">*</span></label>
+                <select id="rental-vehicle" name="vehicle" required>
+                  <option value="">Seleccione uma categoria</option>
+                  <option value="motorizada">Motorizada</option>
+                  <option value="carrinha-ligeira">Carrinha ligeira</option>
+                  <option value="furgao">Furgão</option>
+                  <option value="camiao">Camião</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="rental-duration">Duração pretendida <span aria-hidden="true">*</span></label>
+                <select id="rental-duration" name="rentalDuration" required>
+                  <option value="">Seleccione a duração</option>
+                  <option value="hora">Por hora</option>
+                  <option value="turno">Por turno</option>
+                  <option value="diaria">Diária</option>
+                  <option value="rota">Rota acordada</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="rental-origin">Local de levantamento (opcional)</label>
+                <select id="rental-origin" name="origin" data-locality-select="origin">
+                  <option value="">Seleccione a origem (opcional)</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="rental-destination">Rota ou destino (opcional)</label>
+                <select id="rental-destination" name="destination" data-locality-select="destination">
+                  <option value="">Seleccione o destino (opcional)</option>
+                </select>
+              </div>
+            </div>
+            <p class="request-locality-note">As localidades opcionais serão disponibilizadas quando a lista de operação for confirmada.</p>
+          </fieldset>
+
+          <div class="form-field request-notes-field">
+            <label for="request-notes">Observações (opcional)</label>
+            <textarea id="request-notes" name="notes" rows="3" maxlength="1000"></textarea>
+          </div>
+          <label class="request-honeypot" aria-hidden="true">Não preencher
+            <input name="website" type="text" tabindex="-1" autocomplete="off">
+          </label>
+          <p class="request-status" id="request-status" role="status" aria-live="polite"></p>
+          <button class="button button-primary request-stage-button" type="button" data-request-review>Rever pedido</button>
+        </div>
+      </section>
+
+      <section class="request-modal-step" id="request-review-step" data-request-stage="review" aria-labelledby="request-review-title" hidden>
+        <p class="request-step-label">Passo 3 de 3 · Revisão</p>
+        <h3 id="request-review-title">Reveja os dados antes de enviar</h3>
+        <dl class="request-review-list">
+          <div data-review-row="type"><dt>Modalidade</dt><dd data-review-value="type"></dd></div>
+          <div data-review-row="name"><dt>Nome</dt><dd data-review-value="name"></dd></div>
+          <div data-review-row="phone"><dt>Telefone / WhatsApp</dt><dd data-review-value="phone"></dd></div>
+          <div data-review-row="email"><dt>E-mail</dt><dd data-review-value="email"></dd></div>
+          <div data-review-row="serviceDate"><dt>Data pretendida</dt><dd data-review-value="serviceDate"></dd></div>
+          <div data-review-row="origin"><dt>Origem / levantamento</dt><dd data-review-value="origin"></dd></div>
+          <div data-review-row="destination"><dt>Destino / rota</dt><dd data-review-value="destination"></dd></div>
+          <div data-review-row="cargo"><dt>Tipo de carga</dt><dd data-review-value="cargo"></dd></div>
+          <div data-review-row="vehicle"><dt>Viatura</dt><dd data-review-value="vehicle"></dd></div>
+          <div data-review-row="rentalDuration"><dt>Duração</dt><dd data-review-value="rentalDuration"></dd></div>
+          <div data-review-row="notes"><dt>Observações</dt><dd data-review-value="notes"></dd></div>
+        </dl>
+        <p class="request-status" id="request-status-review" role="status" aria-live="polite"></p>
+        <div class="request-review-actions">
+          <button class="button button-outline--dark" type="button" data-request-edit>Editar dados</button>
+          <button class="button button-primary request-submit" id="request-submit" type="submit">Confirmar e enviar pedido</button>
+        </div>
+      </section>
+    </form>
+
+    <section class="request-confirmation" id="request-confirmation" aria-labelledby="request-confirmation-title" hidden>
+      <span class="request-confirmation-mark" aria-hidden="true">✓</span>
+      <p class="section-eyebrow">Pedido registado</p>
+      <h3 id="request-confirmation-title">Recebemos a sua solicitação</h3>
+      <p>Guarde a referência abaixo. A equipa irá validar os dados, a disponibilidade e os custos antes de confirmar o serviço.</p>
+      <p class="request-reference"><span>Referência</span><strong id="request-reference-value"></strong></p>
+      <button class="button button-primary request-stage-button" type="button" data-close-request>Fechar</button>
+    </section>
+  </div>
+</dialog>
