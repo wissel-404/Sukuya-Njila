@@ -103,72 +103,92 @@
         </article>
       </div>
     </section>
-    <section class="section section--muted company-system-section" id="sistema">
+    <section class="section system-section system-page">
       <div class="container">
-        <div class="company-system-heading">
-          <p class="section-eyebrow">Sistema de Informação e Gestão</p>
-          <h2 class="section-heading">Como a empresa organiza e acompanha os pedidos</h2>
-          <div class="gold-rule" aria-hidden="true"></div>
-          <p class="section-copy">O modelo EPRS descreve como a informação entra, é tratada, produz resultados e regressa à equipa para apoiar a melhoria dos processos.</p>
+        <div class="system-heading">
+          <p class="section-eyebrow">Modelo EPRS</p>
+          <h2 class="section-heading">Entrada, Processamento, Saída e Retroalimentação</h2>
+          <span class="system-gold-rule" aria-hidden="true"></span>
+          <p class="section-copy">Seleccione uma fase para ver o que acontece em cada momento.</p>
         </div>
-        <div class="system-model-grid">
-          <article class="system-model-card">
-            <span class="system-model-letter" aria-hidden="true">E</span>
-            <div><p class="system-step-phase">Entrada</p><h3>Recepção e registo</h3></div>
-            <p>O pedido é recebido e guardado com os dados enviados pelo cliente. Após o registo, o sistema apresenta uma referência.</p>
-          </article>
-          <article class="system-model-card">
-            <span class="system-model-letter" aria-hidden="true">P</span>
-            <div><p class="system-step-phase">Processamento</p><h3>Análise e validação</h3></div>
-            <p>A equipa consulta o pedido, verifica os dados e a disponibilidade, e actualiza manualmente o estado e os custos no painel.</p>
-          </article>
-          <article class="system-model-card">
-            <span class="system-model-letter" aria-hidden="true">S</span>
-            <div><p class="system-step-phase">Saída</p><h3>Decisão e informação</h3></div>
-            <p>A referência, o estado e os custos ficam organizados para consulta. A contratação e a execução dependem de validação e acordo, não são automáticas.</p>
-          </article>
-          <article class="system-model-card">
-            <span class="system-model-letter" aria-hidden="true">R</span>
-            <div><p class="system-step-phase">Retroalimentação</p><h3>Acompanhamento e melhoria</h3></div>
-            <p>A equipa pode rever manualmente os registos e usar a informação recolhida para melhorar os procedimentos. O protótipo não gera relatórios automáticos.</p>
-          </article>
+        <div class="phase-tabs" role="tablist" aria-label="Fases do modelo EPRS">
+          <button class="phase-tab" type="button" role="tab" id="tab-entrada" aria-selected="true" aria-controls="system-detail" data-phase="entrada">
+            <span class="phase-letter">E</span><span class="phase-name">Entrada</span>
+          </button>
+          <button class="phase-tab" type="button" role="tab" id="tab-processamento" aria-selected="false" aria-controls="system-detail" data-phase="processamento">
+            <span class="phase-letter">P</span><span class="phase-name">Processamento</span>
+          </button>
+          <button class="phase-tab" type="button" role="tab" id="tab-saida" aria-selected="false" aria-controls="system-detail" data-phase="saida">
+            <span class="phase-letter">S</span><span class="phase-name">Saída</span>
+          </button>
+          <button class="phase-tab" type="button" role="tab" id="tab-retroalimentacao" aria-selected="false" aria-controls="system-detail" data-phase="retroalimentacao">
+            <span class="phase-letter">R</span><span class="phase-name">Retroalimentação</span>
+          </button>
         </div>
-
-        <div class="company-process">
-          <div class="company-process-heading">
-            <p class="section-eyebrow">Operação na prática</p>
-            <h3>O percurso de um pedido</h3>
-            <p>Estas etapas operacionais mostram como o pedido é tratado; não substituem as quatro fases do modelo EPRS.</p>
+        <div class="system-detail" id="system-detail" role="tabpanel" aria-labelledby="tab-entrada" aria-live="polite">
+          <div class="system-detail-header">
+            <span class="phase-letter" id="system-phase-letter">E</span>
+            <div>
+              <h3 id="system-phase-title">Entrada</h3>
+              <p id="system-phase-description">Os dados chegam através dos formulários de transporte e aluguer.</p>
+              <p class="system-location"><strong>Onde acontece na plataforma</strong><span id="system-phase-location">Formulário de solicitação de serviços</span></p>
+            </div>
           </div>
-          <ol class="system-example-list">
-            <li class="system-step">
-              <span class="system-step-number">01</span>
-              <p class="system-step-phase">Pedido recebido</p>
-              <div class="system-step-copy"><h3>Registo e referência</h3><p>O cliente escolhe uma modalidade e envia o pedido. A referência só aparece depois de o servidor confirmar o registo.</p></div>
-            </li>
-            <li class="system-step">
-              <span class="system-step-number">02</span>
-              <p class="system-step-phase">Análise</p>
-              <div class="system-step-copy"><h3>Validação pela equipa</h3><p>A equipa consulta os dados e verifica manualmente a disponibilidade da viatura e as condições do serviço.</p></div>
-            </li>
-            <li class="system-step">
-              <span class="system-step-number">03</span>
-              <p class="system-step-phase">Custos</p>
-              <div class="system-step-copy"><h3>Actualização no painel</h3><p>Os custos e as observações são registados pela equipa na área de gestão, sem cálculo automático pelo site.</p></div>
-            </li>
-            <li class="system-step">
-              <span class="system-step-number">04</span>
-              <p class="system-step-phase">Decisão</p>
-              <div class="system-step-copy"><h3>Confirmação e execução</h3><p>O serviço só pode ser acordado depois da validação de disponibilidade e custos. O pedido online não confirma uma contratação.</p></div>
-            </li>
-            <li class="system-step">
-              <span class="system-step-number">05</span>
-              <p class="system-step-phase">Acompanhamento</p>
-              <div class="system-step-copy"><h3>Consulta e melhoria</h3><p>Os registos podem ser consultados manualmente pela equipa para acompanhar o estado e rever os processos.</p></div>
-            </li>
-          </ol>
+          <ul id="system-phase-items">
+            <li><span class="phase-check">1</span>Dados dos clientes</li>
+            <li><span class="phase-check">2</span>Pedidos de transporte</li>
+            <li><span class="phase-check">3</span>Pedidos de aluguer</li>
+            <li><span class="phase-check">4</span>Origem e destino</li>
+            <li><span class="phase-check">5</span>Carga, viatura e duração</li>
+            <li><span class="phase-check">6</span>Data pretendida</li>
+            <li><span class="phase-check">7</span>Observações adicionais do serviço</li>
+          </ul>
         </div>
-        <a class="button button-primary company-system-action" href="./sistema.html">Explorar o modelo EPRS</a>
+      </div>
+    </section>
+    <section class="section section--muted system-example">
+      <div class="container">
+        <div class="system-example-heading">
+          <p class="section-eyebrow">Exemplo prático</p>
+          <h2 class="section-heading">O percurso de um pedido</h2>
+          <span class="system-gold-rule" aria-hidden="true"></span>
+        </div>
+        <ol class="system-example-list">
+          <li class="system-step">
+            <span class="system-step-number">01</span>
+            <p class="system-step-phase">Entrada</p>
+            <div class="system-step-copy"><h3>Pedido registado</h3><p>O cliente envia o formulário; o pedido fica registado e recebe uma referência.</p></div>
+          </li>
+          <li class="system-step">
+            <span class="system-step-number">02</span>
+            <p class="system-step-phase">Processamento</p>
+            <div class="system-step-copy"><h3>Validação pela equipa</h3><p>A equipa analisa os dados e valida a disponibilidade antes de responder.</p></div>
+          </li>
+          <li class="system-step">
+            <span class="system-step-number">03</span>
+            <p class="system-step-phase">Saída</p>
+            <div class="system-step-copy"><h3>Custos organizados</h3><p>O valor e as observações são registados pela equipa na área Custos do painel.</p></div>
+          </li>
+          <li class="system-step">
+            <span class="system-step-number">04</span>
+            <p class="system-step-phase">Saída</p>
+            <div class="system-step-copy"><h3>Decisão do serviço</h3><p>A contratação não é automática: a equipa valida custos e disponibilidade antes de acordar o serviço.</p></div>
+          </li>
+          <li class="system-step">
+            <span class="system-step-number">05</span>
+            <p class="system-step-phase">Retroalimentação</p>
+            <div class="system-step-copy"><h3>Acompanhamento e melhoria</h3><p>A equipa consulta os registos manualmente; o protótipo não gera relatórios.</p></div>
+          </li>
+        </ol>
+      </div>
+    </section>
+    <section class="section system-access">
+      <div class="container">
+        <p class="section-eyebrow">Acesso ao sistema</p>
+        <h2 class="section-heading">Painel de gestão</h2>
+        <div class="gold-rule" aria-hidden="true"></div>
+        <p class="section-copy">Área reservada à equipa para consultar os pedidos registados, actualizar o estado e registar os custos.</p>
+        <a class="button button-primary" href="./painel.html">Abrir o painel</a>
       </div>
     </section>
   </main>
