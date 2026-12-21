@@ -105,7 +105,7 @@
     if (requestScriptPromise) return requestScriptPromise;
     requestScriptPromise = new Promise(function (resolve, reject) {
       var script = document.createElement("script");
-      script.src = "./requests.js";
+      script.src = "./requests.js?v=20261221";
       script.onload = resolve;
       script.onerror = function () { reject(new Error("Não foi possível carregar o fluxo de pedidos.")); };
       document.body.appendChild(script);
@@ -115,7 +115,7 @@
 
   function loadRequestModal() {
     if (requestModalPromise) return requestModalPromise;
-    requestModalPromise = fetch("./request-modal.html")
+    requestModalPromise = fetch("./request-modal.html?v=20261221", { cache: "no-cache" })
       .then(function (response) {
         if (!response.ok) throw new Error("O servidor devolveu " + response.status + " ao carregar o formulário.");
         return response.text();

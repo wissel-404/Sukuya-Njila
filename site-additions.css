@@ -164,3 +164,6 @@
 .admin-badge { padding: 4px 12px; border-radius: 999px; background: var(--gold); color: var(--navy-deep); font-size: 12px; font-weight: 800; }
 .admin-report-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; } .admin-card + .admin-grid2, .admin-pane > .admin-card + .admin-grid2 { margin-top: 18px; }
 @media print { .site-header, footer, .interior-hero, .admin-tabs, .admin-panel-heading, .admin-status, .no-print, #admin-login { display: none !important; } .admin-pane[hidden] { display: none !important; } body { background: #fff; } }
+
+.request-vehicle-note { display: inline-block; margin: 0 0 14px; padding: 6px 14px; border: 1px solid var(--gold); border-radius: 999px; background: #fbf5e4; color: var(--navy); font-size: 14px; font-weight: 700; }
+.request-modal select optgroup { color: var(--navy); font-weight: 800; }
