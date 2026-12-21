@@ -9,3 +9,8 @@
   from = "/"
   to = "/Main.dc.html"
   status = 200
+
+[[redirects]]
+  from = "/solicitar.html"
+  to = "/Main.dc.html"
+  status = 301

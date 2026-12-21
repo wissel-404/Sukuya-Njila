@@ -151,3 +151,16 @@
 .hero .hero-indicators .trust-item p, .hero .hero-indicators .trust-item p span { color: rgba(245,247,251,.85); }
 .hero .hero-indicators .trust-item p strong { color: #fff; }
 @media (max-width: 900px) { .hero .hero-indicators { grid-template-columns: repeat(2, minmax(0, 1fr)); } .hero .hero-indicators .trust-item:nth-child(odd) { padding-left: 0; border-left: 0; } .hero .hero-indicators .trust-item { padding-top: 16px; padding-bottom: 10px; } }
+
+/* Painel: calculadora, filtros, dados de exemplo, impressão */
+.admin-calc { margin-bottom: 20px; } .admin-note { margin: 0 0 14px; color: var(--muted); font-size: 14px; }
+.calc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; margin-bottom: 18px; }
+.calc-field { display: grid; gap: 6px; font-size: 13px; font-weight: 700; color: var(--navy); } .calc-field input, .admin-filters select, .calc-actions select { min-height: 44px; padding: 8px 12px; border: 1px solid var(--border); border-radius: 10px; font: inherit; background: #fff; }
+.calc-out { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 0 0 18px; } .calc-out > div { padding: 14px 18px; border-radius: 12px; background: var(--surface-soft); } .calc-out dt { color: var(--muted); font-size: 13px; } .calc-out dd { margin: 4px 0 0; color: var(--navy); font: 800 20px "Montserrat", sans-serif; }
+.calc-out > div:last-child { background: var(--navy); } .calc-out > div:last-child dt { color: var(--gold-light); } .calc-out .calc-total { color: var(--gold); font-size: 26px; }
+.calc-actions { display: flex; flex-wrap: wrap; gap: 12px; } .calc-actions select { flex: 1; min-width: 220px; } .calc-actions .button:disabled { opacity: .5; cursor: not-allowed; }
+.admin-filters { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 10px; } .admin-subtitle { margin: 26px 0 12px; color: var(--navy); font: 800 18px "Montserrat", sans-serif; }
+.admin-demo { margin-top: 24px; padding: 18px; border: 2px dashed var(--gold); border-radius: 16px; background: #fffaf0; } .admin-demo-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; color: var(--navy); }
+.admin-badge { padding: 4px 12px; border-radius: 999px; background: var(--gold); color: var(--navy-deep); font-size: 12px; font-weight: 800; }
+.admin-report-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; } .admin-card + .admin-grid2, .admin-pane > .admin-card + .admin-grid2 { margin-top: 18px; }
+@media print { .site-header, footer, .interior-hero, .admin-tabs, .admin-panel-heading, .admin-status, .no-print, #admin-login { display: none !important; } .admin-pane[hidden] { display: none !important; } body { background: #fff; } }

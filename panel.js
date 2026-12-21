@@ -223,6 +223,74 @@
     return box;
   }
 
+  var MONTHS = ["Jan", "Fev", "Mar", "Abr", "Mai", "Jun", "Jul", "Ago", "Set", "Out", "Nov", "Dez"];
+  var PAY = { received: "Orçamento por preparar", in_review: "Orçamento em preparação", quoted: "Orçamento enviado — a aguardar resposta", confirmed: "Orçamento aceite — por pagar", completed: "Serviço concluído", cancelled: "Sem valor a cobrar" };
+  var DEMO_DRIVERS = [["Motorista Demo 01", "Motorista de camião", "Em serviço"], ["Motorista Demo 02", "Motorista de furgão", "Disponível"], ["Motorista Demo 03", "Motorista de carrinha", "Em serviço"], ["Motorista Demo 04", "Motorista de carrinha", "Disponível"], ["Estafeta Demo 01", "Estafeta de motorizada", "Em serviço"], ["Estafeta Demo 02", "Estafeta de motorizada", "De folga"]];
+  var DEMO_RES = [["SNE-A-EX01", "Cliente Exemplo 01", "Carrinha ligeira", "Diária", "Luanda", "Concluída"], ["SNE-A-EX02", "Cliente Exemplo 02", "Furgão", "Por turno", "Benguela", "Em curso"], ["SNE-A-EX03", "Cliente Exemplo 03", "Motorizada", "Por hora", "Luanda", "Confirmada"], ["SNE-A-EX04", "Cliente Exemplo 04", "Camião", "Rota acordada", "Huambo", "Pendente"]];
+  var DEMO_DELIV = [["SNE-T-EX01", "Luanda → Benguela", "Camião", "Motorista Demo 01", "Em trânsito"], ["SNE-T-EX02", "Luanda → Bengo", "Furgão", "Motorista Demo 02", "Agendada"], ["SNE-T-EX03", "Malanje → Luanda", "Carrinha ligeira", "Motorista Demo 03", "Entregue"]];
+
+  function demo(title, node) {
+    var box = h("div", "admin-demo");
+    var head = h("div", "admin-demo-head"); head.appendChild(h("b", null, title)); head.appendChild(h("span", "admin-badge", "Dados de exemplo — não são pedidos reais"));
+    box.appendChild(head); box.appendChild(node);
+    return box;
+  }
+  function csvCell(v) {
+    var s = v === null || v === undefined ? "" : String(v);
+    if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+    return '"' + s.replace(/"/g, '""') + '"';
+  }
+  function exportCsv(list) {
+    var head = ["Referência", "Cliente", "Telefone", "E-mail", "Tipo", "Origem", "Destino", "Carga", "Viatura", "Duração", "Data pretendida", "Estado", "Custo (Kz)", "Observação de custos", "Recebido em"];
+    var rows = list.map(function (r) { return [r.reference, r.name, r.phone, r.email, r.type, r.origin, r.destination, r.cargo, VEH[r.vehicle] || "", DUR[r.rentalDuration] || "", r.serviceDate, statusLabels[r.status], r.cost, r.costNote, r.createdAt]; });
+    var text = "\ufeff" + [head].concat(rows).map(function (r) { return r.map(csvCell).join(";"); }).join("\r\n");
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([text], { type: "text/csv;charset=utf-8" }));
+    a.download = "pedidos-sukuya-" + new Date().toISOString().slice(0, 10) + ".csv";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+  }
+  function numField(label, unit, value) {
+    var l = h("label", "calc-field"); l.appendChild(h("span", null, label + " (" + unit + ")"));
+    var i = h("input"); i.type = "number"; i.min = "0"; i.step = "any"; i.value = value; i.inputMode = "decimal"; l.appendChild(i);
+    return { label: l, input: i };
+  }
+  function calculator(list) {
+    var box = h("div", "admin-card admin-calc");
+    box.appendChild(h("h3", null, "Calculadora de orçamento"));
+    box.appendChild(h("p", "admin-note", "Não existem preços oficiais. Introduza as tarifas e o sistema calcula na hora: tarifa base + (valor por km × distância) + acréscimo de urgência."));
+    var f = h("div", "calc-grid"), base = numField("Tarifa base", "Kz", "0"), km = numField("Valor por km", "Kz/km", "0"), dist = numField("Distância", "km", "0"), urg = numField("Acréscimo de urgência", "%", "0");
+    [base, km, dist, urg].forEach(function (x) { f.appendChild(x.label); });
+    var out = h("dl", "calc-out"), sub = h("dd"), ua = h("dd"), tot = h("dd", "calc-total");
+    [["Subtotal", sub], ["Acréscimo de urgência", ua], ["Orçamento calculado", tot]].forEach(function (x) { var d = h("div"); d.appendChild(h("dt", null, x[0])); d.appendChild(x[1]); out.appendChild(d); });
+    var sel = h("select"); sel.appendChild(new Option("Seleccione o pedido a orçamentar", ""));
+    list.forEach(function (r) { sel.appendChild(new Option(r.reference + " — " + r.name, r.id)); });
+    var btn = h("button", "button button-primary", "Aplicar ao pedido"); btn.type = "button";
+    var msg = h("p", "admin-status"); msg.setAttribute("role", "status");
+    var total = 0, note = "";
+    function calc() {
+      var b = +base.input.value || 0, k = +km.input.value || 0, d = +dist.input.value || 0, u = +urg.input.value || 0;
+      var s = b + k * d, ua2 = s * u / 100; total = Math.round(s + ua2);
+      sub.textContent = kz(Math.round(s)) || "0 Kz"; ua.textContent = kz(Math.round(ua2)) || "0 Kz"; tot.textContent = kz(total) || "0 Kz";
+      note = "Cálculo: base " + b + " Kz + " + k + " Kz/km × " + d + " km + urgência " + u + "%";
+      btn.disabled = !sel.value || total <= 0;
+    }
+    [base, km, dist, urg].forEach(function (x) { x.input.addEventListener("input", calc); });
+    sel.addEventListener("change", calc); calc();
+    btn.addEventListener("click", async function () {
+      btn.disabled = true; setStatus(msg, "A guardar…", "pending");
+      try {
+        var response = await fetch(endpoint, { method: "PATCH", headers: { "content-type": "application/json", authorization: "Bearer " + password }, body: JSON.stringify({ id: sel.value, cost: total, costNote: note }) });
+        var result = await responseData(response);
+        if (!response.ok) throw new Error(result.error || "Não foi possível guardar o custo.");
+        loadRequests();
+      } catch (error) { setStatus(msg, error.message || "Não foi possível contactar o servidor.", "error"); btn.disabled = false; }
+    });
+    var act = h("div", "calc-actions"); act.appendChild(sel); act.appendChild(btn);
+    box.appendChild(f); box.appendChild(out); box.appendChild(act); box.appendChild(msg);
+    return box;
+  }
+
   function renderDashboard(list) {
     requestList.replaceChildren();
     var count = {};
@@ -240,24 +308,40 @@
       var b = h("button", "admin-tab", t[1]);
       b.type = "button"; b.dataset.tab = t[0]; b.setAttribute("role", "tab");
       b.addEventListener("click", function () { select(t[0]); });
-      nav.appendChild(b);
-      panes[t[0]] = h("section", "admin-pane");
+      nav.appendChild(b); panes[t[0]] = h("section", "admin-pane");
     });
 
+    // Visão geral
     var kpis = h("div", "admin-kpis"), total = h("div", "admin-kpi admin-kpi--total");
-    total.appendChild(h("span", null, "Total de pedidos")); total.appendChild(h("strong", null, String(list.length)));
-    kpis.appendChild(total);
+    total.appendChild(h("span", null, "Total de pedidos")); total.appendChild(h("strong", null, String(list.length))); kpis.appendChild(total);
     GROUPS.forEach(function (g) {
       var k = h("div", "admin-kpi"), l = h("span", null, g[1]), dot = h("i"); dot.style.background = g[2]; l.prepend(dot);
       k.appendChild(l); k.appendChild(h("strong", null, String(count[g[0]]))); kpis.appendChild(k);
     });
+    var months = {};
+    list.forEach(function (r) { var k = (r.serviceDate || "").slice(0, 7); if (k) months[k] = (months[k] || 0) + 1; });
+    var monthBars = Object.keys(months).sort().map(function (k) { return [MONTHS[+k.slice(5) - 1] + " " + k.slice(0, 4), months[k], "#101f3d"]; });
     var charts = h("div", "admin-grid2");
     charts.appendChild(card("Pedidos por estado", bars(GROUPS.map(function (g) { return [g[1], count[g[0]], g[2]]; }))));
     charts.appendChild(card("Pedidos por tipo de serviço", bars([["Transporte", transp.length, "#101f3d"], ["Aluguer", alug.length, "#d3a33d"]])));
-    panes.geral.appendChild(kpis); panes.geral.appendChild(charts);
+    charts.appendChild(card("Pedidos por mês (data do serviço)", monthBars.length ? bars(monthBars) : h("p", "admin-empty", "Sem pedidos.")));
+    var recent = card("Pedidos mais recentes", table(["Referência", "Cliente", "Tipo", "Origem", "Destino", "Data", "Estado"], list.slice(0, 5).map(function (r) { return [r.reference, r.name, r.type === "transporte" ? "Transporte" : "Aluguer", r.origin, r.destination, fmtDate(r.serviceDate), statusLabels[r.status]]; }), "Ainda não há pedidos. Quando um cliente submeter um, aparece aqui."));
+    panes.geral.appendChild(kpis); panes.geral.appendChild(charts); panes.geral.appendChild(recent);
 
-    panes.pedidos.appendChild(accordion(list, "details"));
+    // Pedidos com filtros
+    var filters = h("div", "admin-filters"), fs = h("select"), ft = h("select"), info = h("p", "admin-note"), holder = h("div");
+    fs.appendChild(new Option("Todos os estados", "")); GROUPS.forEach(function (g) { fs.appendChild(new Option(statusLabels[g[0]], g[0])); });
+    ft.appendChild(new Option("Todos os serviços", "")); ft.appendChild(new Option("Transporte", "transporte")); ft.appendChild(new Option("Aluguer", "aluguer"));
+    function applyFilter() {
+      var f = list.filter(function (r) { return (!fs.value || r.status === fs.value) && (!ft.value || r.type === ft.value); });
+      info.textContent = f.length + " de " + list.length + " pedidos apresentados";
+      holder.replaceChildren(accordion(f, "details"));
+    }
+    fs.addEventListener("change", applyFilter); ft.addEventListener("change", applyFilter);
+    filters.appendChild(fs); filters.appendChild(ft);
+    panes.pedidos.appendChild(filters); panes.pedidos.appendChild(info); panes.pedidos.appendChild(holder); applyFilter();
 
+    // Clientes
     var clients = {};
     list.forEach(function (r) {
       var c = clients[r.phone] || (clients[r.phone] = { name: r.name, phone: r.phone, email: r.email, n: 0, last: r.createdAt });
@@ -265,24 +349,46 @@
     });
     panes.clientes.appendChild(table(["Nome", "Telefone", "E-mail", "Pedidos", "Último pedido"], Object.keys(clients).map(function (k) { var c = clients[k]; return [c.name, c.phone, c.email, c.n, new Date(c.last).toLocaleDateString("pt-AO")]; }), "Os clientes aparecem aqui depois do primeiro pedido."));
 
+    // Viaturas
     panes.viaturas.appendChild(table(["Categoria", "Carga máxima", "Transporte urbano", "Interprovincial", "Aluguer/hora", "Aluguer/dia", "Pedidos"], FLEET.map(function (f) {
       var key = Object.keys(VEH).filter(function (k) { return VEH[k] === f[0]; })[0];
       return f.concat([list.filter(function (r) { return r.vehicle === key; }).length]);
     })));
-    panes.motoristas.appendChild(h("p", "admin-empty", "Ainda não existe registo de motoristas neste sistema. Esta área fica disponível quando a empresa definir como os motoristas serão registados."));
-    panes.reservas.appendChild(table(["Referência", "Cliente", "Viatura", "Duração", "Data", "Estado"], alug.map(function (r) { return [r.reference, r.name, VEH[r.vehicle], DUR[r.rentalDuration], fmtDate(r.serviceDate), statusLabels[r.status]]; }), "Ainda não há reservas de aluguer."));
-    panes.entregas.appendChild(table(["Referência", "Cliente", "Origem", "Destino", "Carga", "Data", "Estado"], transp.map(function (r) { return [r.reference, r.name, r.origin, r.destination, r.cargo, fmtDate(r.serviceDate), statusLabels[r.status]]; }), "Ainda não há pedidos de transporte."));
 
+    // Motoristas (exemplo)
+    panes.motoristas.appendChild(demo("Motoristas", table(["Nome (fictício)", "Função", "Estado (fictício)"], DEMO_DRIVERS)));
+
+    // Reservas
+    panes.reservas.appendChild(table(["Referência", "Cliente", "Viatura", "Duração", "Data", "Estado"], alug.map(function (r) { return [r.reference, r.name, VEH[r.vehicle], DUR[r.rentalDuration], fmtDate(r.serviceDate), statusLabels[r.status]]; }), "Ainda não há reservas de aluguer reais."));
+    panes.reservas.appendChild(demo("Exemplo de reservas", table(["Referência", "Cliente", "Viatura", "Duração", "Local", "Estado"], DEMO_RES)));
+
+    // Entregas
+    panes.entregas.appendChild(table(["Referência", "Cliente", "Origem", "Destino", "Carga", "Data", "Estado"], transp.map(function (r) { return [r.reference, r.name, r.origin, r.destination, r.cargo, fmtDate(r.serviceDate), statusLabels[r.status]]; }), "Ainda não há pedidos de transporte reais."));
+    panes.entregas.appendChild(demo("Exemplo de atribuição de motoristas", table(["Referência", "Percurso", "Viatura", "Motorista", "Estado"], DEMO_DELIV)));
+
+    // Custos e pagamentos
     var priced = list.filter(function (r) { return r.cost !== null && r.cost !== undefined; });
     var sum = priced.reduce(function (a, r) { return a + r.cost; }, 0);
-    var tot = h("p", "admin-total", "Total orçamentado: " + kz(sum) + " (" + priced.length + " de " + list.length + " pedidos com custo registado)");
-    panes.custos.appendChild(tot); panes.custos.appendChild(accordion(list, "costs", function (r) { return r.cost === null ? "Sem custo" : kz(r.cost); }));
+    panes.custos.appendChild(calculator(list));
+    panes.custos.appendChild(h("p", "admin-total", "Total orçamentado: " + (kz(sum) || "0 Kz") + " (" + priced.length + " de " + list.length + " pedidos com custo registado)"));
+    panes.custos.appendChild(h("h3", "admin-subtitle", "Situação dos pagamentos"));
+    panes.custos.appendChild(table(["Referência", "Cliente", "Estado do pedido", "Custo", "Situação do pagamento"], list.map(function (r) { return [r.reference, r.name, statusLabels[r.status], kz(r.cost), PAY[r.status]]; }), "Sem pedidos."));
+    panes.custos.appendChild(h("h3", "admin-subtitle", "Registar ou corrigir custos"));
+    panes.custos.appendChild(accordion(list, "costs", function (r) { return r.cost === null ? "Sem custo" : kz(r.cost); }));
 
-    var rep = h("div", "admin-grid2");
-    rep.appendChild(card("Resumo por estado", table(["Estado", "Pedidos"], GROUPS.map(function (g) { return [g[1], count[g[0]]]; }))));
-    rep.appendChild(card("Resumo por viatura", table(["Viatura", "Pedidos"], Object.keys(VEH).map(function (k) { return [VEH[k], list.filter(function (r) { return r.vehicle === k; }).length]; }))));
-    rep.appendChild(card("Custos", table(["Indicador", "Valor"], [["Total orçamentado", kz(sum)], ["Média por pedido com custo", priced.length ? kz(Math.round(sum / priced.length)) : ""], ["Pedidos sem custo", list.length - priced.length]])));
+    // Relatórios
+    var open = count.received + count.in_review, closed = count.completed + count.cancelled;
+    var stats = [["Total de pedidos registados", list.length], ["Pedidos de transporte", transp.length], ["Pedidos de aluguer", alug.length], ["Clientes distintos", Object.keys(clients).length], ["Pedidos por tratar (pendentes e em análise)", open], ["Orçamentados e aprovados, a aguardar execução", count.quoted + count.confirmed], ["Pedidos concluídos", count.completed], ["Pedidos cancelados", count.cancelled], ["Taxa de conclusão dos pedidos encerrados", closed ? Math.round(count.completed / closed * 100) + "%" : "—"], ["Total orçamentado", kz(sum) || "0 Kz"]];
+    var rep = card("Relatório de gestão — resumo dos pedidos", table(["Indicador", "Valor"], stats));
+    var acts = h("div", "admin-report-actions no-print"), bc = h("button", "button button-primary", "Exportar pedidos (CSV)"), bp = h("button", "button button-outline button-outline--dark", "Imprimir relatório");
+    bc.type = bp.type = "button";
+    bc.addEventListener("click", function () { exportCsv(list); }); bp.addEventListener("click", function () { window.print(); });
+    acts.appendChild(bc); acts.appendChild(bp); rep.appendChild(acts);
     panes.relatorios.appendChild(rep);
+    var rep2 = h("div", "admin-grid2");
+    rep2.appendChild(card("Por viatura", table(["Viatura", "Pedidos"], Object.keys(VEH).map(function (k) { return [VEH[k], list.filter(function (r) { return r.vehicle === k; }).length]; }))));
+    rep2.appendChild(card("Por estado", table(["Estado", "Pedidos"], GROUPS.map(function (g) { return [g[1], count[g[0]]]; }))));
+    panes.relatorios.appendChild(rep2);
 
     requestList.appendChild(nav);
     TABS.forEach(function (t) { requestList.appendChild(panes[t[0]]); });
