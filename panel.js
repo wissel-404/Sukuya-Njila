@@ -73,8 +73,8 @@
     appendDetail(details, "Modalidade", request.type === "transporte" ? "Transporte" : "Aluguer de viatura");
     appendDetail(details, "Telefone", request.phone);
     appendDetail(details, "E-mail", request.email);
-    appendDetail(details, "Origem / levantamento", request.origin);
-    appendDetail(details, "Destino / rota", request.destination);
+    appendDetail(details, "Origem", request.origin);
+    appendDetail(details, "Destino", request.destination);
     appendDetail(details, "Carga", request.cargo);
     appendDetail(details, "Viatura", request.vehicle);
     appendDetail(details, "Data pretendida", request.serviceDate);

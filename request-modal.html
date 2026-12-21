@@ -72,13 +72,13 @@
             <legend>Transporte de mercadorias</legend>
             <div class="request-field-grid">
               <div class="form-field">
-                <label for="request-origin">Origem <span aria-hidden="true">*</span></label>
+                <label for="request-origin">Local de Levantamento da Viatura <span aria-hidden="true">*</span></label>
                 <select id="request-origin" name="origin" data-locality-select="origin" required>
                   <option value="">Seleccione a origem</option>
                 </select>
               </div>
               <div class="form-field">
-                <label for="request-destination">Destino <span aria-hidden="true">*</span></label>
+                <label for="request-destination">Rota de Destino da Viatura <span aria-hidden="true">*</span></label>
                 <select id="request-destination" name="destination" data-locality-select="destination" required>
                   <option value="">Seleccione o destino</option>
                 </select>
@@ -123,18 +123,6 @@
                   <option value="rota">Rota acordada</option>
                 </select>
               </div>
-              <div class="form-field">
-                <label for="rental-origin">Local de levantamento (opcional)</label>
-                <select id="rental-origin" name="origin" data-locality-select="origin">
-                  <option value="">Seleccione a origem (opcional)</option>
-                </select>
-              </div>
-              <div class="form-field">
-                <label for="rental-destination">Rota ou destino (opcional)</label>
-                <select id="rental-destination" name="destination" data-locality-select="destination">
-                  <option value="">Seleccione o destino (opcional)</option>
-                </select>
-              </div>
             </div>
           </fieldset>
 
@@ -159,8 +147,8 @@
           <div data-review-row="phone"><dt>Telefone / WhatsApp</dt><dd data-review-value="phone"></dd></div>
           <div data-review-row="email"><dt>E-mail</dt><dd data-review-value="email"></dd></div>
           <div data-review-row="serviceDate"><dt>Data pretendida</dt><dd data-review-value="serviceDate"></dd></div>
-          <div data-review-row="origin"><dt>Origem / levantamento</dt><dd data-review-value="origin"></dd></div>
-          <div data-review-row="destination"><dt>Destino / rota</dt><dd data-review-value="destination"></dd></div>
+          <div data-review-row="origin"><dt>Origem</dt><dd data-review-value="origin"></dd></div>
+          <div data-review-row="destination"><dt>Destino</dt><dd data-review-value="destination"></dd></div>
           <div data-review-row="cargo"><dt>Tipo de carga</dt><dd data-review-value="cargo"></dd></div>
           <div data-review-row="vehicle"><dt>Viatura</dt><dd data-review-value="vehicle"></dd></div>
           <div data-review-row="rentalDuration"><dt>Duração</dt><dd data-review-value="rentalDuration"></dd></div>
