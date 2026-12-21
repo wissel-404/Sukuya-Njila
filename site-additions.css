@@ -57,10 +57,6 @@
   .request-review-list > div { grid-template-columns: 1fr; gap: 2px; } .request-review-actions { grid-template-columns: 1fr; }
 }
 
-/* Hero: indicadores lado a lado */
-.hero-indicators { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 40px; padding: 0; }
-.hero-indicators .trust-item { min-height: 0; padding: 18px 20px; border-radius: 14px; background: rgba(255,255,255,.96); box-shadow: 0 10px 28px rgba(8,26,54,.25); }
-@media (max-width: 900px) { .hero-indicators { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } .hero-indicators .trust-item { padding: 14px; } }
 
 /* Modais de serviço (estilo Lovable) */
 .service-info-modal { width: min(760px, calc(100% - 24px)); }
@@ -115,9 +111,43 @@
 .system-section #system-phase-items { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 24px; margin: 0; padding: 0; list-style: none; }
 .system-section #system-phase-items li { display: flex; align-items: center; gap: 12px; font-weight: 600; }
 .system-section .phase-check { display: grid; flex: none; width: 28px; height: 28px; place-items: center; border-radius: 50%; background: var(--gold); color: var(--navy-deep); font-size: 13px; font-weight: 800; }
-.system-example .system-example-list, .company-process .system-example-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 18px; margin: 28px 0 0; padding: 0; list-style: none; }
-.system-example .system-step { padding: 26px 22px; border: 1px solid var(--border); border-top: 5px solid var(--gold); border-radius: 16px; background: #fff; box-shadow: 0 12px 30px rgba(16,31,61,.1); transition: transform .25s, box-shadow .25s; }
-.system-example .system-step:hover { transform: translateY(-5px); box-shadow: 0 20px 40px rgba(16,31,61,.16); }
-.system-example .system-step-number { display: block; margin-bottom: 8px; color: var(--gold); font: 800 46px/1 "Montserrat", sans-serif; }
-.system-example .system-step-phase { margin: 0 0 8px; color: var(--navy); font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
 @media (max-width: 900px) { .system-section .phase-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); } .system-section #system-phase-items { grid-template-columns: 1fr; } .system-section .system-detail { padding: 24px 20px; } }
+
+
+
+/* Painel */
+.password-field { position: relative; } .password-field input { width: 100%; padding-right: 48px; }
+.password-toggle { position: absolute; top: 50%; right: 8px; display: grid; width: 36px; height: 36px; place-items: center; transform: translateY(-50%); border: 0; border-radius: 8px; background: none; color: var(--navy); cursor: pointer; }
+.password-toggle svg { width: 20px; height: 20px; } .password-toggle[aria-pressed="true"] { color: var(--gold); } .password-toggle:hover { background: var(--surface-soft); }
+.admin-tabs { display: flex; gap: 6px; margin-bottom: 24px; padding: 8px; overflow-x: auto; border: 1px solid var(--border); border-radius: 16px; background: #fff; }
+.admin-tab { flex: none; padding: 12px 20px; border: 0; border-radius: 999px; background: none; color: var(--muted); font-size: 15px; font-weight: 600; cursor: pointer; transition: background .2s, color .2s; }
+.admin-tab:hover { color: var(--navy); } .admin-tab[aria-selected="true"] { background: var(--navy); color: #fff; }
+.admin-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; margin-bottom: 22px; }
+.admin-kpi { padding: 20px; border: 1px solid var(--border); border-radius: 18px; background: #fff; }
+.admin-kpi span { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; } .admin-kpi i { width: 10px; height: 10px; border-radius: 50%; }
+.admin-kpi strong { display: block; margin-top: 10px; color: var(--navy); font: 800 38px/1 "Montserrat", sans-serif; }
+.admin-kpi--total { background: var(--navy); border-color: var(--navy); } .admin-kpi--total span { color: #fff; } .admin-kpi--total strong { color: var(--gold); }
+.admin-grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+.admin-card { padding: 24px; border: 1px solid var(--border); border-radius: 18px; background: #fff; } .admin-card h3 { margin: 0 0 16px; color: var(--navy); font: 800 18px "Montserrat", sans-serif; }
+.admin-bar-row { display: grid; grid-template-columns: 110px 1fr 28px; align-items: center; gap: 12px; margin-bottom: 12px; font-size: 14px; }
+.admin-bar-track { height: 12px; border-radius: 999px; background: var(--surface-soft); overflow: hidden; } .admin-bar-fill { height: 100%; border-radius: 999px; transition: width .4s; }
+.admin-table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 14px; background: #fff; }
+.admin-table { width: 100%; border-collapse: collapse; font-size: 14px; } .admin-table th, .admin-table td { padding: 12px 14px; border-bottom: 1px solid var(--border); text-align: left; white-space: nowrap; }
+.admin-table th { background: var(--surface-soft); color: var(--navy); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; } .admin-table tr:last-child td { border-bottom: 0; }
+.admin-empty { margin: 0; padding: 28px; border: 1px dashed var(--border); border-radius: 14px; background: #fff; color: var(--muted); text-align: center; }
+.admin-total { margin: 0 0 16px; padding: 14px 18px; border-left: 4px solid var(--gold); background: #fbf5e4; font-weight: 700; color: var(--navy); }
+.admin-accordion { display: grid; gap: 10px; } .admin-detail { border: 1px solid var(--border); border-radius: 14px; background: #fff; }
+.admin-detail > summary { display: grid; grid-template-columns: 180px 1fr auto; gap: 12px; padding: 14px 18px; cursor: pointer; list-style: none; } .admin-detail > summary em { padding: 2px 12px; border-radius: 999px; background: var(--surface-soft); color: var(--navy); font-style: normal; font-weight: 700; }
+.admin-detail[open] { border-color: var(--gold); } .admin-detail .admin-request-card { margin: 0; border: 0; box-shadow: none; }
+.mode-costs .admin-request-details, .mode-costs label:has(select[name="status"]) { display: none; } .mode-details label:has(input[name="cost"]), .mode-details label:has(textarea[name="costNote"]) { display: none; }
+@media (max-width: 700px) { .admin-detail > summary { grid-template-columns: 1fr; } }
+
+/* Hero: indicadores integrados na imagem (sem cartões brancos) */
+.hero .hero-indicators { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; margin-top: 40px; padding: 0; border: 0; border-top: 1px solid rgba(211,163,61,.55); border-radius: 0; background: transparent; box-shadow: none; backdrop-filter: none; }
+.hero .hero-indicators .trust-item { display: flex; align-items: center; gap: 14px; min-height: 0; margin: 0; padding: 22px 20px 6px 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+.hero .hero-indicators .trust-item + .trust-item { padding-left: 20px; border-left: 1px solid rgba(255,255,255,.16); }
+.hero .hero-indicators .trust-icon-wrap { display: grid; flex: none; width: 44px; height: 44px; place-items: center; border: 1px solid rgba(211,163,61,.7); border-radius: 50%; background: rgba(211,163,61,.12); color: var(--gold); }
+.hero .hero-indicators .trust-icon { width: 22px; height: 22px; }
+.hero .hero-indicators .trust-item p, .hero .hero-indicators .trust-item p span { color: rgba(245,247,251,.85); }
+.hero .hero-indicators .trust-item p strong { color: #fff; }
+@media (max-width: 900px) { .hero .hero-indicators { grid-template-columns: repeat(2, minmax(0, 1fr)); } .hero .hero-indicators .trust-item:nth-child(odd) { padding-left: 0; border-left: 0; } .hero .hero-indicators .trust-item { padding-top: 16px; padding-bottom: 10px; } }
